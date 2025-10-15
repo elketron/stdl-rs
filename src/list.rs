@@ -1,6 +1,6 @@
 use crate::{
     due_date::DueDate,
-    priority::{self, Priority},
+    priority::Priority,
     state::State,
     tags::Tags,
 };

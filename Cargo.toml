@@ -3,4 +3,8 @@ name = "stdl-rs"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+name = "stdl"
+path = "src/lib.rs"
+
 [dependencies]

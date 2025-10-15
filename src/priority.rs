@@ -1,5 +1,3 @@
-use std::hint;
-
 use crate::utils::input_strip;
 
 #[derive(Debug, Clone, PartialEq)]

@@ -55,19 +55,44 @@ cd stdl-rs
 cargo build --release
 ```
 
-### Running
+### Running Examples
 
 ```bash
-cargo run
+cargo run --example basic_usage
 ```
 
 ## Usage
 
-The tool parses STDL files and can be extended for various operations like validation, conversion, or reporting.
+Add `stdl-rs` as a dependency in your `Cargo.toml`:
+
+```toml
+[dependencies]
+stdl-rs = "0.1.0"
+```
+
+Then use it in your code:
+
+```rust
+use stdl::section::Section;
+
+let content = r#"
+[My Tasks]
+Description here.
+
+---
+- Task 1
+x Completed task
+"#;
+
+let split_sections = Section::split_sections(content);
+let sections = Section::parse(split_sections).unwrap();
+```
+
+See `examples/basic_usage.rs` for a complete example.
 
 ## Project Structure
 
-- `src/main.rs` - Entry point and example usage
+- `src/lib.rs` - Library entry point and module declarations
 - `src/list.rs` - Task list parsing and representation
 - `src/section.rs` - Section parsing with headers and descriptions
 - `src/due_date.rs` - Due date extraction and parsing
@@ -76,6 +101,7 @@ The tool parses STDL files and can be extended for various operations like valid
 - `src/state.rs` - Task state management
 - `src/header.rs` - Header parsing
 - `src/utils.rs` - Utility functions for string parsing
+- `examples/basic_usage.rs` - Example demonstrating library usage
 
 ## Testing
 
